@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
+use App\Http\Requests\StorePostRequest;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -14,7 +16,7 @@ class PostController extends Controller
     {
         $posts = Post::latest()->get();
 
-        return view('posts.index', compact('posts'));
+        return view('admin.posts.index', compact('posts'));
     }
 
     /**
@@ -22,7 +24,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        return view('posts.create');
+        return view('admin.posts.create');
     }
 
     /**
@@ -40,7 +42,7 @@ class PostController extends Controller
             'body' => $request->body
         ]);
 
-        return redirect('/posts');
+        return redirect()->route('admin.posts.index');
     }
 
     /**
@@ -53,7 +55,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        return view('posts.edit', compact('post'));
+        return view('admin.posts.edit', compact('post'));
     }
 
     /**
@@ -71,7 +73,7 @@ class PostController extends Controller
             'body' => $request->body
         ]);
 
-        return redirect('/posts');
+        return redirect()->route('admin.posts.index');
     }
 
     /**
@@ -81,6 +83,6 @@ class PostController extends Controller
     {
         $post->delete();
 
-        return redirect('/posts');
+        return redirect()->route('admin.posts.index');
     }
 }

@@ -52,7 +52,17 @@
 
   <nav style="margin-bottom:20px;">
 
-    <a href="/posts">All Posts</a>
+    <a href="{{ route('user.dashboard') }}">User Dashboard</a>
+
+    <form action="{{ route('logout') }}" method="POST">
+
+      @csrf
+
+      <button type="submit">
+        Logout
+      </button>
+
+    </form>
 
   </nav>
 
