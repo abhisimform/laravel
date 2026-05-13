@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Controller;
+use App\Services\GreetingService;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -17,8 +18,13 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::view('', 'layouts.dashboard');
 
-    Route::get('/dashboard', function () {
-        return view('layouts.dashboard');
+    Route::get('/dashboard', function (GreetingService $greetingService) {
+
+        $user = auth()->user();
+
+        $greeting = $greetingService->getGreeting($user);
+
+        return view('layouts.dashboard', compact('greeting'));
     })->name('user.dashboard');
 
     Route::post('/logout', [AuthController::class, 'logout'])
