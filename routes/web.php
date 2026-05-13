@@ -1,13 +1,35 @@
 <?php
 
-use App\Http\Controllers\PostController;
-use App\Http\Controllers\TestController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('showLogin');;
+    Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('showRegister');;
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
 });
 
-Route::get('/hello', [TestController::class, 'hello']);
+Route::middleware('auth')->group(function () {
+    Route::view('', 'layouts.dashboard');
 
-Route::resource('posts', PostController::class);
+    Route::get('/dashboard', function () {
+        return view('layouts.dashboard');
+    })->name('user.dashboard');
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
+
+    Route::get('', [AdminController::class, 'index']);
+    Route::get('/dashboard', [AdminController::class, 'index'])
+        ->name('dashboard');
+
+    Route::resource('/posts', PostController::class);
+});
