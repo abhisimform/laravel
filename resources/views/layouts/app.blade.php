@@ -1,74 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Laravel Blog</title>
 
-  <style>
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    th,
-    td {
-      border: 1px solid #ccc;
-      padding: 12px;
-      text-align: left;
-    }
+  <title>@yield('title')</title>
 
-    th {
-      background-color: #f4f4f4;
-    }
+  @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    tr:nth-child(even) {
-      background-color: #fafafa;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    form {
-      margin: 0;
-    }
-
-    a {
-      text-decoration: none;
-      color: blue;
-    }
-
-    button {
-      padding: 5px 10px;
-      cursor: pointer;
-    }
-  </style>
 </head>
 
-<body>
+<body class="bg-gray-50 text-gray-800">
 
-  <nav style="margin-bottom:20px;">
+  {{-- Navbar --}}
+  <header class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
 
-    <a href="{{ route('user.dashboard') }}">User Dashboard</a>
+      <a href="{{ route('user.home') }}" class="text-xl font-bold text-blue-600">
+        MyBlog
+      </a>
 
-    <form action="{{ route('logout') }}" method="POST">
+      <nav class="flex items-center gap-4">
+        {{-- Search form --}}
+        <form action="{{ route('user.home') }}" method="GET" class="flex gap-2">
+          <input type="text" name="search" value="{{ request('search') }}" placeholder="Search posts..."
+            class="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-400 focus:outline-none">
 
-      @csrf
+          <button class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm">
+            Search
+          </button>
+        </form>
 
-      <button type="submit">
-        Logout
-      </button>
+        {{-- Logout --}}
+        <form action="{{ route('logout') }}" method="POST">
+          @csrf
 
-    </form>
+          <button type="submit" class="text-sm text-gray-600 hover:text-red-500">
+            Logout
+          </button>
+        </form>
+      </nav>
 
-  </nav>
+    </div>
+  </header>
 
-  <hr>
-
-  @yield('content')
+  {{-- Page Content --}}
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    @yield('content')
+  </main>
 
 </body>
 

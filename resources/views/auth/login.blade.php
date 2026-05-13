@@ -1,59 +1,66 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.auth')
 
-<head>
-  <title>Login</title>
-</head>
+@section('title', 'Login | MyBlog')
 
-<body>
+@section('heading', 'Login to your account')
 
-  <h1>Login</h1>
+@section('content')
 
-  <form action="{{ route('login') }}" method="POST">
+  @if (session('success'))
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6">
+      {{ session('success') }}
+    </div>
+  @endif
+
+  <form action="{{ route('login') }}" method="POST" class="space-y-5">
 
     @csrf
 
+    {{-- Email --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Email <span class="text-red-500">*</span>
+      </label>
 
-      <label>Email</label>
-      <br>
-
-      <input type="email" name="email" value="{{ old('email') }}" required>
+      <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter your email"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
 
       @error('email')
-        <p style="color:red;">
+        <p class="text-red-500 text-sm mt-2">
           {{ $message }}
         </p>
       @enderror
-
     </div>
 
-    <br>
-
+    {{-- Password --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Password <span class="text-red-500">*</span>
+      </label>
 
-      <label>Password</label>
-      <br>
+      <input type="password" name="password" placeholder="Enter your password"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
 
-      <input type="password" name="password" required value="123456">
-
+      @error('password')
+        <p class="text-red-500 text-sm mt-2">
+          {{ $message }}
+        </p>
+      @enderror
     </div>
 
-    <br>
-
-    <button type="submit">
+    {{-- Button --}}
+    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition">
       Login
     </button>
 
   </form>
 
-  <br>
+  <p class="text-center text-sm text-gray-600 mt-6">
+    Don't have an account?
 
-  Don't have an account?
-  <a href="{{ route('showRegister') }}">
-    Register
-  </a>
+    <a href="{{ route('showRegister') }}" class="text-blue-600 hover:underline font-medium">
+      Register
+    </a>
+  </p>
 
-</body>
-
-</html>
+@endsection

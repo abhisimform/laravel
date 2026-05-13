@@ -17,11 +17,24 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
-        ]);
+        $validated = $request->validate(
+            [
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email',
+                'password' => 'required|min:6|confirmed',
+            ],
+            [
+                'name.required' => 'Name is required.',
+
+                'email.required' => 'Email is required.',
+                'email.email' => 'Enter a valid email address.',
+                'email.unique' => 'This email is already registered.',
+
+                'password.required' => 'Password is required.',
+                'password.min' => 'Password must be at least 6 characters.',
+                'password.confirmed' => 'Passwords do not match.',
+            ]
+        );
 
         User::create([
             'name' => $validated['name'],
@@ -29,7 +42,9 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return redirect()->route('showLogin');
+        return redirect()
+            ->route('showLogin')
+            ->with('success', 'Account created successfully. Please login.');
     }
 
     public function showLogin()
@@ -39,10 +54,18 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+        $credentials = $request->validate(
+            [
+                'email' => 'required|email',
+                'password' => 'required',
+            ],
+            [
+                'email.required' => 'Email is required.',
+                'email.email' => 'Enter a valid email address.',
+
+                'password.required' => 'Password is required.',
+            ]
+        );
 
         if (Auth::attempt($credentials)) {
 
@@ -50,14 +73,16 @@ class AuthController extends Controller
 
             if (auth()->user()->role === 'admin') {
                 return redirect()->route('admin.dashboard');
-            } else {
-                return redirect()->route('user.dashboard');
             }
+
+            return redirect()->route('user.home');
         }
 
-        return back()->withErrors([
-            'email' => 'Invalid credentials',
-        ]);
+        return back()
+            ->withErrors([
+                'email' => 'Invalid credentials.',
+            ])
+            ->onlyInput('email');
     }
 
     public function logout(Request $request)

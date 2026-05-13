@@ -1,91 +1,86 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.auth')
 
-<head>
-  <title>Register</title>
-</head>
+@section('title', 'Register | MyBlog')
 
-<body>
+@section('heading', 'Create your account')
 
-  <h1>Register</h1>
+@section('content')
 
-  @if ($errors->any())
-
-    <div style="color:red; margin-bottom:15px;">
-
-      <ul>
-
-        @foreach ($errors->all() as $error)
-          <li>{{ $error }}</li>
-        @endforeach
-
-      </ul>
-
-    </div>
-
-  @endif
-
-  <form action="{{ route('register') }}" method="POST">
+  <form action="{{ route('register') }}" method="POST" class="space-y-5">
 
     @csrf
 
+    {{-- Name --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Name <span class="text-red-500">*</span>
+      </label>
 
-      <label>Name</label>
-      <br>
+      <input type="text" name="name" value="{{ old('name') }}" placeholder="Enter your name"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500 focus:outline-none">
 
-      <input type="text" name="name" value="{{ old('name') }}" required>
-
+      @error('name')
+        <p class="text-red-500 text-sm mt-2">
+          {{ $message }}
+        </p>
+      @enderror
     </div>
 
-    <br>
-
+    {{-- Email --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Email <span class="text-red-500">*</span>
+      </label>
 
-      <label>Email</label>
-      <br>
+      <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter your email"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500 focus:outline-none">
 
-      <input type="email" name="email" value="{{ old('email') }}" required>
-
+      @error('email')
+        <p class="text-red-500 text-sm mt-2">
+          {{ $message }}
+        </p>
+      @enderror
     </div>
 
-    <br>
-
+    {{-- Password --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Password <span class="text-red-500">*</span>
+      </label>
 
-      <label>Password</label>
-      <br>
+      <input type="password" name="password" placeholder="Enter your password"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500 focus:outline-none">
 
-      <input type="password" name="password" required>
-
+      @error('password')
+        <p class="text-red-500 text-sm mt-2">
+          {{ $message }}
+        </p>
+      @enderror
     </div>
 
-    <br>
-
+    {{-- Confirm Password --}}
     <div>
+      <label class="block text-sm font-medium text-gray-700 mb-2">
+        Confirm Password <span class="text-red-500">*</span>
+      </label>
 
-      <label>Confirm Password</label>
-      <br>
-
-      <input type="password" name="password_confirmation" required>
-
+      <input type="password" name="password_confirmation" placeholder="Confirm your password"
+        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-500 focus:outline-none">
     </div>
 
-    <br>
-
-    <button type="submit">
+    {{-- Button --}}
+    <button type="submit"
+      class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-medium transition">
       Register
     </button>
-
   </form>
 
-  <br>
+  <p class="text-center text-sm text-gray-600 mt-6">
+    Already have an account?
 
-  Already have an account?
-  <a href="{{ route('showLogin') }}">
-    Login
-  </a>
+    <a href="{{ route('showLogin') }}" class="text-blue-600 hover:underline font-medium">
+      Login
+    </a>
+  </p>
 
-</body>
-
-</html>
+@endsection
