@@ -10,8 +10,8 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->role !== 'admin') {
-            abort(403, 'Unauthorized Access');  
+        if (!auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized Access');
         }
 
         return $next($request);

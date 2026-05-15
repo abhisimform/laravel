@@ -26,6 +26,10 @@
           Dashboard
         </a>
 
+        <a href="{{ route('admin.users.index') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          User
+        </a>
+
         <a href="{{ route('admin.posts.index') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
           Posts
         </a>

@@ -27,19 +27,35 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
       @foreach ($posts as $post)
-        <div class="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition">
+        <div class="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition flex flex-col">
 
-          <h2 class="text-xl font-semibold mb-2">
+          {{-- Title --}}
+          <h2 class="text-xl font-semibold mb-3 text-gray-800">
             {{ $post->title }}
           </h2>
 
-          <p class="text-gray-600 text-sm mb-4">
+          {{-- Body --}}
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">
             {{ Str::limit($post->body, 120) }}
           </p>
 
-          <a href="{{ route('posts.show', $post->id) }}" class="text-blue-600 text-sm font-medium hover:underline">
-            Read More →
-          </a>
+          {{-- Push bottom content down --}}
+          <div class="mt-auto">
+            {{-- Author --}}
+            <p class="text-sm text-gray-500 mb-4">
+              By
+              <span class="font-medium text-gray-700">
+                {{ $post->user->name }}
+              </span>
+            </p>
+
+            {{-- Read More --}}
+            <a href="{{ route('posts.show', $post->id) }}"
+              class="inline-flex items-center text-blue-600 text-sm font-medium hover:underline">
+              Read More →
+            </a>
+          </div>
+
         </div>
       @endforeach
 
@@ -48,6 +64,5 @@
     <div class="text-center py-16 text-gray-500">
       No posts found
     </div>
-
   @endif
 @endsection
