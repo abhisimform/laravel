@@ -1,5 +1,7 @@
 @extends('admin.layouts.app')
 
+@section('title', 'Posts | MyBlog')
+
 @section('content')
   <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold text-gray-700">
@@ -17,6 +19,7 @@
       <thead class="bg-gray-100">
         <tr>
           <th class="text-left p-4">ID</th>
+          <th class="text-left p-4">Created By</th>
           <th class="text-left p-4">Title</th>
           <th class="text-left p-4">Body</th>
           <th class="text-left p-4">Created</th>
@@ -28,6 +31,8 @@
         @foreach ($posts as $post)
           <tr class="border-t hover:bg-gray-50">
             <td class="p-4">{{ $post->id }}</td>
+
+            <td class="p-4">{{ $post->user->name }}</td>
 
             <td class="p-4 font-semibold">
               {{ $post->title }}

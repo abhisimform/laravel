@@ -4,12 +4,20 @@ namespace App\Services;
 
 class GreetingService
 {
-  public function getGreeting($user)
-  {
-    if ($user->role === 'admin') {
-      return "Hello Admin 👑";
+    private string $defaultPhrase;
+
+    public function __construct(string $default = '')
+    {
+        // primitive constructor values example
+        $this->defaultPhrase = $default;
     }
 
-    return "Hello User 👋";
-  }
+    public function getGreeting($user)
+    {
+        if ($user->role === 'admin') {
+            return "$this->defaultPhrase Admin 👑";
+        }
+
+        return "$this->defaultPhrase User 👋";
+    }
 }

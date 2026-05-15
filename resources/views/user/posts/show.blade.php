@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', $post->title . ' | Post | MyBlog')
+
 @section('content')
   <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm p-8">
 
