@@ -3,20 +3,18 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Services\MailService;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        // EXAMPLE 2
+        $this->app->when(MailService::class)
+            ->needs('$apiKey')
+            ->give('MY_SECRET_API_KEY');
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         //
