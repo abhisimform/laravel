@@ -5,6 +5,9 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Mail\MailController;
+use App\Http\Controllers\Payment\AdminPaymentController;
+use App\Http\Controllers\Payment\UserPaymentController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\User\HomeController;
 use App\Services\GreetingService;
@@ -12,6 +15,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/test', [TestController::class, 'index'])
     ->middleware(['first', 'second', 'third']);
+
+Route::get('/admin-payment', [AdminPaymentController::class, 'index']);
+Route::get('/user-payment', [UserPaymentController::class, 'index']);
+
+Route::get('/mail-test', [MailController::class, 'index']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('showLogin');;
@@ -42,7 +50,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::put('/users/{user}', 'update')->name('users.update');
         Route::delete('/users/{user}', 'destroy')->name('users.destroy');
     });
- 
+
     // Route::resource('/posts', PostController::class);
     Route::controller(PostController::class)->group(function () {
         Route::get('/posts', 'index')->name('posts.index');
@@ -54,4 +62,3 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
         Route::delete('/posts/{post}', 'destroy')->name('posts.destroy');
     });
 });
-  

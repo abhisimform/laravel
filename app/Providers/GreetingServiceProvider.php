@@ -22,7 +22,40 @@ class GreetingServiceProvider extends ServiceProvider
         $this->app->singleton(GreetingService::class, /* singleton WITH CLOSURE */ function () {
             return new GreetingService('Heyyy');
         });
+
+        // Why closure useful?
+
+        // Suppose service has dependencies/config:
+
+        // $this->app->singleton(
+        //     PaymentService::class,
+        //     function ($app) {
+        //         return new StripeService(
+        //             $app->make(Logger::class),
+        //             config('services.stripe.key')
+        //         );
+        //     }
+        // );
     }
+
+
+// What do arguments mean?
+
+// This is critical.
+
+// $this->app->bind(
+//     A::class,
+//     B::class
+// );
+
+// Means:
+
+// “Whenever someone asks for A,
+// give them B.”
+
+
+
+
 
     /**
      * Bootstrap services.
