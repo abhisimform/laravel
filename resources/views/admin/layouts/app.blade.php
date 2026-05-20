@@ -7,6 +7,46 @@
   <title>Admin Dashboard</title>
 
   @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+  <style>
+    nav[role="navigation"] div:first-child {
+      display: none;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pagination span,
+    .pagination a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      background: white;
+      color: #374151;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .pagination a:hover {
+      background: #f3f4f6;
+    }
+
+    .pagination .active span {
+      background: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .pagination .disabled span {
+      background: #f9fafb;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
 
 <body class="bg-gray-100 font-sans antialiased">
@@ -34,10 +74,15 @@
           Posts
         </a>
 
+        <a href="{{ route('admin.blogs.index') }}" class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          Blogs
+        </a>
+
         <form action="{{ route('logout') }}" method="POST">
           @csrf
 
-          <button type="submit" class="w-full text-left px-4 py-2 rounded-lg hover:bg-red-600 transition cursor-pointer">
+          <button type="submit"
+            class="w-full text-left px-4 py-2 rounded-lg hover:bg-red-600 transition cursor-pointer">
             Logout
           </button>
         </form>

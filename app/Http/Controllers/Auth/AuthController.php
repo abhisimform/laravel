@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,26 +17,9 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $validated = $request->validate(
-            [
-                'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email',
-                'password' => 'required|min:6|confirmed',
-            ],
-            [
-                'name.required' => 'Name is required.',
-
-                'email.required' => 'Email is required.',
-                'email.email' => 'Enter a valid email address.',
-                'email.unique' => 'This email is already registered.',
-
-                'password.required' => 'Password is required.',
-                'password.min' => 'Password must be at least 6 characters.',
-                'password.confirmed' => 'Passwords do not match.',
-            ]
-        );
+        $validated = $request->validated();
 
         User::create([
             'name' => $validated['name'],
@@ -53,20 +38,9 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate(
-            [
-                'email' => 'required|email',
-                'password' => 'required',
-            ],
-            [
-                'email.required' => 'Email is required.',
-                'email.email' => 'Enter a valid email address.',
-
-                'password.required' => 'Password is required.',
-            ]
-        );
+        $credentials = $request->validated();
 
         if (Auth::attempt($credentials)) {
 
