@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+database/migrations/2026_05_20_160659_create_addresses_table.php
+app/Models/Address.php
+app/Http/Controllers/*/Address*
