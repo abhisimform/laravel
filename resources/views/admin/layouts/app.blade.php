@@ -5,56 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard</title>
-
   @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-  <style>
-    nav[role="navigation"] div:first-child {
-      display: none;
-    }
-
-    .pagination {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pagination span,
-    .pagination a {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid #e5e7eb;
-      background: white;
-      color: #374151;
-      text-decoration: none;
-      font-size: 14px;
-      transition: 0.2s;
-    }
-
-    .pagination a:hover {
-      background: #f3f4f6;
-    }
-
-    .pagination .active span {
-      background: #2563eb;
-      color: white;
-      border-color: #2563eb;
-    }
-
-    .pagination .disabled span {
-      background: #f9fafb;
-      color: #9ca3af;
-      cursor: not-allowed;
-    }
-  </style>
 </head>
 
-<body class="bg-gray-100 font-sans antialiased">
+<body class="bg-slate-100 font-sans antialiased">
 
   <div class="flex min-h-screen">
 
     <!-- Sidebar -->
-    <aside class="w-64 bg-gray-900 text-white p-5">
+    <aside class="w-64 bg-slate-900 p-5 text-white">
 
       <h2 class="text-2xl font-bold mb-8">
         Admin Panel
@@ -78,6 +37,11 @@
           Blogs
         </a>
 
+        <a href="{{ route('admin.addresses.index') }}"
+          class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          Addresses
+        </a>
+
         <form action="{{ route('logout') }}" method="POST">
           @csrf
 
@@ -94,20 +58,23 @@
     <main class="flex-1 p-8">
 
       <!-- Topbar -->
-      <div class="bg-white rounded-xl shadow-sm p-5 mb-6 flex justify-between items-center">
+      <div
+        class="mb-6 flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
 
-        <h1 class="text-2xl font-bold text-gray-700">
+        <h1 class="text-2xl font-bold text-slate-700">
           Admin Dashboard
         </h1>
 
-        <span class="text-sm text-gray-500">
-          Welcome, {{ auth()->user()->name }}
-        </span>
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-slate-500">
+            Welcome, {{ auth()->user()->name }}
+          </span>
+        </div>
 
       </div>
 
       <!-- Page Content -->
-      <div class="bg-white rounded-xl shadow-sm p-6">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         @yield('content')
       </div>
 

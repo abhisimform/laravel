@@ -17,9 +17,66 @@ html {
 }
 
 body {
-    @apply text-gray-700;
+    @apply text-slate-700 transition-colors duration-300;
 }
 
 button {
     cursor: pointer;
+}
+
+.theme-card {
+    @apply rounded-[1.75rem] border border-slate-200 bg-white shadow-sm transition-colors duration-300;
+}
+
+.theme-soft-card {
+    @apply rounded-2xl border border-slate-200 bg-white/90 shadow-sm transition-colors duration-300;
+}
+
+.theme-table {
+    @apply w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-sm shadow-sm transition-colors duration-300;
+}
+
+.admin-table-scroll {
+    @apply overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm;
+    max-height: 32rem;
+}
+
+.admin-table-scroll .theme-table {
+    @apply border-0 rounded-none shadow-none;
+}
+
+.theme-table thead {
+    @apply bg-slate-100 text-slate-700;
+}
+
+.theme-table thead th {
+    @apply sticky top-0 z-10 bg-slate-100;
+}
+
+.theme-table tbody {
+    @apply text-slate-600;
+}
+
+.theme-table tbody tr {
+    @apply border-t border-slate-200 transition;
+}
+
+.theme-table tbody tr:hover {
+    @apply bg-slate-50;
+}
+
+.app-pagination {
+    @apply flex flex-wrap items-center gap-2;
+}
+
+.app-page {
+    @apply inline-flex min-w-10 items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700;
+}
+
+.app-page-active {
+    @apply border-sky-500 bg-sky-600 text-white shadow-sky-200/70 hover:bg-sky-600 hover:text-white;
+}
+
+.app-page-disabled {
+    @apply cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 hover:border-slate-200 hover:bg-slate-100 hover:text-slate-400;
 }

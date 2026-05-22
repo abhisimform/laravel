@@ -4,15 +4,14 @@
 
 @section('content')
   <div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold text-gray-700">
+    <h2 class="text-2xl font-bold text-slate-700">
       All Users
     </h2>
   </div>
 
-  <div class="overflow-x-auto">
-
-    <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
-      <thead class="bg-gray-100">
+  <div class="admin-table-scroll">
+    <table class="theme-table">
+      <thead>
         <tr>
           <th class="text-left p-4">ID</th>
           <th class="text-left p-4">Name</th>
@@ -26,7 +25,7 @@
 
       <tbody>
         @foreach ($users as $user)
-          <tr class="border-t hover:bg-gray-50">
+          <tr>
 
             <td class="p-4">{{ $user->id }}</td>
 
@@ -39,12 +38,12 @@
             </td>
 
             {{-- Created At --}}
-            <td class="p-4 text-sm text-gray-500">
+            <td class="p-4 text-sm text-slate-500">
               {{ $user->created_at->format('d M Y, h:i A') }}
             </td>
 
             {{-- Updated At --}}
-            <td class="p-4 text-sm text-gray-500">
+            <td class="p-4 text-sm text-slate-500">
               {{ $user->updated_at->format('d M Y, h:i A') }}
             </td>
 
@@ -75,4 +74,6 @@
     </table>
 
   </div>
+
+  @include('partials.pagination', ['paginator' => $users])
 @endsection

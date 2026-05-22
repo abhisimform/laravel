@@ -4,7 +4,7 @@
 
 @section('content')
   <div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold text-gray-700">
+    <h2 class="text-2xl font-bold text-slate-700">
       All Posts
     </h2>
 
@@ -13,10 +13,9 @@
     </a>
   </div>
 
-  <div class="overflow-x-auto">
-
-    <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
-      <thead class="bg-gray-100">
+  <div class="admin-table-scroll">
+    <table class="theme-table">
+      <thead>
         <tr>
           <th class="text-left p-4">ID</th>
           <th class="text-left p-4">Created By</th>
@@ -29,7 +28,7 @@
 
       <tbody>
         @foreach ($posts as $post)
-          <tr class="border-t hover:bg-gray-50">
+          <tr>
             <td class="p-4">{{ $post->id }}</td>
 
             <td class="p-4">{{ $post->user->name }}</td>
@@ -38,11 +37,11 @@
               {{ $post->title }}
             </td>
 
-            <td class="p-4 text-gray-600">
+            <td class="p-4 text-slate-600">
               {{ Str::limit($post->body, 50) }}
             </td>
 
-            <td class="p-4 text-sm text-gray-500">
+            <td class="p-4 text-sm text-slate-500">
               {{ $post->created_at->format('d M Y') }}
             </td>
 
@@ -70,4 +69,6 @@
     </table>
 
   </div>
+
+  @include('partials.pagination', ['paginator' => $posts])
 @endsection
