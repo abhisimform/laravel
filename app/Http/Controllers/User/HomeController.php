@@ -14,7 +14,7 @@ class HomeController extends Controller
         $user = auth()->user();
         $greeting = $greetingService->getGreeting($user);
 
-        $query = Post::query();
+        $query = Post::with('user');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -25,7 +25,10 @@ class HomeController extends Controller
             });
         }
  
-        $posts = $query->latest()->get();
-        return view('user.home', compact('greeting', 'posts'));
+        $posts = $query->latest()->paginate(9)->withQueryString();
+        $myPostsCount = $user->posts()->count();
+        $myAddressesCount = $user->addresses()->count();
+
+        return view('user.home', compact('greeting', 'posts', 'myPostsCount', 'myAddressesCount'));
     }
 }

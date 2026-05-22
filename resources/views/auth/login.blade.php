@@ -38,7 +38,7 @@
         Password <span class="text-red-500">*</span>
       </label>
 
-      <input type="password" name="password" placeholder="Enter your password"
+      <input type="password" name="password" placeholder="Enter your password" autocomplete="off"
         class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
 
       @error('password')

@@ -5,7 +5,7 @@
 @section('content')
 
   <div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold text-gray-700">
+    <h2 class="text-2xl font-bold text-slate-700">
       All Blogs
     </h2>
 
@@ -17,10 +17,10 @@
 
   @if ($blogs->count())
 
-    <div class="overflow-x-auto bg-white rounded-xl shadow">
+    <div class="admin-table-scroll">
 
-      <table class="w-full text-sm text-left text-gray-600">
-        <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+      <table class="theme-table text-left">
+        <thead class="uppercase text-xs">
           <tr>
             <th class="p-4">ID</th>
             <th class="p-4">Title</th>
@@ -35,17 +35,17 @@
 
         <tbody>
           @foreach ($blogs as $blog)
-            <tr class="border-t hover:bg-gray-50 transition">
+            <tr>
 
               <td class="p-4">
                 {{ $blog->id }}
               </td>
 
-              <td class="p-4 font-medium text-gray-800">
+              <td class="p-4 font-medium text-slate-800">
                 {{ $blog->title }}
               </td>
 
-              <td class="p-4 text-gray-500">
+              <td class="p-4 text-slate-500">
                 {{ $blog->slug }}
               </td>
 
@@ -67,11 +67,11 @@
 
               </td>
 
-              <td class="p-4 text-sm text-gray-500">
+              <td class="p-4 text-sm text-slate-500">
                 {{ $blog->published_at ?? 'Not set' }}
               </td>
 
-              <td class="p-4 text-sm text-gray-500">
+              <td class="p-4 text-sm text-slate-500">
                 {{ $blog->created_at->format('d M Y') }}
               </td>
 
@@ -116,19 +116,9 @@
 
     </div>
 
-    <!-- PAGINATION -->
-    <div class="mt-6 flex justify-between items-center">
-
-      <p class="text-sm text-gray-500">
-        Showing {{ $blogs->firstItem() }} to {{ $blogs->lastItem() }}
-        of {{ $blogs->total() }} results
-      </p>
-
-      {{ $blogs->links('pagination::tailwind') }}
-
-    </div>
+    @include('partials.pagination', ['paginator' => $blogs])
   @else
-    <div class="bg-white p-6 rounded-xl shadow text-center text-gray-500">
+    <div class="rounded-xl bg-white p-6 text-center text-gray-500 shadow">
       No blogs found.
     </div>
 
