@@ -11,11 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__ . '/../routes/api.php',
         commands: __DIR__ . '/../routes/console.php',
         health: '/up',
-        then: function () { // Routing Customization
-            // Route::middleware('web')
-            // Route::middleware(['auth', 'admin'])
-            Route::prefix('admin1')
-                ->middleware([\Illuminate\Routing\Middleware\SubstituteBindings::class])
+        then: function () {
+            Route::middleware(['web', 'auth', 'admin'])
+                ->prefix('admin')
+                ->as('admin.')
                 ->group(base_path('routes/admin.php'));
         },
     )

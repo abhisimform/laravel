@@ -27,6 +27,12 @@ Route::get('/admin-payment', [AdminPaymentController::class, 'index']);
 Route::get('/user-payment', [UserPaymentController::class, 'index']);
 
 Route::get('/mail-test', [MailController::class, 'index']);
+Route::get('/abc123', function () {
+    return response()->json([
+        'success' => false,
+        'message' => 'Invalid credentials.',
+    ], 401);
+});
 
 Route::get('/date-and-time', DateAndTimeController::class);
 

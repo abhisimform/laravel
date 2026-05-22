@@ -4,16 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard</title>
+  <title>@yield('title', 'Admin Dashboard | MyBlog')</title>
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-slate-100 font-sans antialiased">
+<body class="overflow-hidden bg-slate-100 font-sans antialiased">
 
-  <div class="flex min-h-screen">
+  <div class="flex h-screen">
 
     <!-- Sidebar -->
-    <aside class="w-64 bg-slate-900 p-5 text-white">
+    <aside class="h-screen w-64 shrink-0 bg-slate-900 p-5 text-white">
 
       <h2 class="text-2xl font-bold mb-8">
         Admin Panel
@@ -42,6 +42,21 @@
           Addresses
         </a>
 
+        <a href="{{ route('admin.locations.index') }}"
+          class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          Locations
+        </a>
+
+        <a href="{{ route('admin.journeys.index') }}"
+          class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          Journeys
+        </a>
+
+        <a href="{{ route('admin.journeys.dashboard') }}"
+          class="block px-4 py-2 rounded-lg hover:bg-gray-800 transition">
+          Journey Insights
+        </a>
+
         <form action="{{ route('logout') }}" method="POST">
           @csrf
 
@@ -55,7 +70,7 @@
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-8">
+    <main class="h-screen flex-1 overflow-y-auto p-8">
 
       <!-- Topbar -->
       <div

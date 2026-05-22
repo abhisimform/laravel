@@ -1,33 +1,27 @@
 <?php
 
-use App\Models\User;
+use App\Http\Controllers\Admin\JourneyController;
+use App\Http\Controllers\Admin\JourneyDashboardController;
+use App\Http\Controllers\Admin\LocationController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-  return "Admin Home Page";
-});
+Route::resource('locations', LocationController::class)->except('show');
 
-Route::get('/dashboard', function () {
-  return "Admin Dashboard";
-});
+Route::get('journeys/dashboard', [JourneyDashboardController::class, 'dashboard'])
+    ->name('journeys.dashboard');
 
-Route::get('/abcd/{user}', function (User $user) {
-  dd($user, $user->email, 1);
-});
+Route::get('journeys/stays', [JourneyDashboardController::class, 'stays'])
+    ->name('journeys.stays');
 
-// Route::get('/users/{user}', function (User $user) {
-//   dd($user, $user->email);
-// });
+Route::get('journeys/analytics', [JourneyDashboardController::class, 'analytics'])
+    ->name('journeys.analytics');
 
-// Route::get('/users/{user}', function (Request $request, $id) {
-//   $user = User::find($id);
-//   dd($user, $user->email);
-// });
+Route::get('journeys/tiles', [JourneyDashboardController::class, 'tiles'])
+    ->name('journeys.tiles');
 
-Route::get('/user/{name}', function (string $name) {
-  return "This is valid name: " . $name;
-})->where('name', '[A-Za-z]+');
+Route::delete(
+    'journeys/{journey}/attachments/{attachment}',
+    [JourneyController::class, 'destroyAttachment']
+)->name('journeys.attachments.destroy');
 
-Route::get('/category/{category}', function (string $category) {
-  return "This is valid category: " . $category;
-})->whereIn('category', ['movie', 'song', 'painting']);
+Route::resource('journeys', JourneyController::class)->except('show');

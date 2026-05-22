@@ -8,7 +8,7 @@
 <html>
 
 <head>
-  <title>Blog Validation Playground</title>
+  <title>Blog Validation Playground | MyBlog</title>
 
   <style>
     body {

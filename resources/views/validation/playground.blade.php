@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Validation Playground</title>
+  <title>Validation Playground | MyBlog</title>
 
   <style>
     body {
