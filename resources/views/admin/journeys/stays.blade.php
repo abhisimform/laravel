@@ -10,7 +10,7 @@
     <p class="mt-1 text-sm text-slate-500">Each stay is derived from the gap between one journey and the next.</p>
   </div>
 
-  <div class="mb-8 grid gap-4 md:grid-cols-4">
+  <div class="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
       <p class="text-sm text-slate-500">Total Stay Periods</p>
       <p class="mt-2 text-3xl font-bold text-slate-800">{{ $stays->count() }}</p>
@@ -32,12 +32,12 @@
     </div>
   </div>
 
-  <div class="relative space-y-6 before:absolute before:left-6 before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-slate-200">
+  <div class="relative space-y-6 before:absolute before:left-4 before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-slate-200 sm:before:left-6">
     @forelse ($stays as $stay)
-      <div class="relative pl-16">
-        <div class="absolute left-[18px] top-8 h-4 w-4 rounded-full border-4 border-white {{ $stay['is_home'] ? 'bg-emerald-600' : 'bg-slate-900' }} shadow"></div>
+      <div class="relative pl-10 sm:pl-16">
+        <div class="absolute left-[10px] top-8 h-4 w-4 rounded-full border-4 border-white {{ $stay['is_home'] ? 'bg-emerald-600' : 'bg-slate-900' }} shadow sm:left-[18px]"></div>
 
-        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">

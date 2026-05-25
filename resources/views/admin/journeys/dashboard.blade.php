@@ -10,7 +10,7 @@
     <p class="mt-1 text-sm text-slate-500">Derived travel metrics calculated directly from recorded journeys.</p>
   </div>
 
-  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
       <p class="text-sm text-slate-500">Total Trips</p>
       <p class="mt-2 text-3xl font-bold text-slate-800">{{ $dashboardStats['total_journeys'] }}</p>
@@ -64,7 +64,7 @@
 
   <div class="mt-8 grid gap-6 xl:grid-cols-2">
     <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div class="mb-4 flex items-center justify-between">
+      <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h3 class="text-lg font-bold text-slate-800">Recent Journeys</h3>
         <a href="{{ route('admin.journeys.index') }}" class="text-sm font-semibold text-slate-600 hover:text-slate-900">View all</a>
       </div>
@@ -72,7 +72,7 @@
       <div class="space-y-4">
         @forelse ($recentJourneys as $journey)
           <div class="rounded-2xl bg-slate-50 p-4">
-            <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p class="font-semibold text-slate-800">{{ $journey->route_label }}</p>
                 <p class="mt-1 text-sm text-slate-500">{{ $journey->travel_date->format('d M Y') }}</p>
@@ -90,7 +90,7 @@
     </section>
 
     <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div class="mb-4 flex items-center justify-between">
+      <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h3 class="text-lg font-bold text-slate-800">Recent Stays</h3>
         <a href="{{ route('admin.journeys.stays') }}" class="text-sm font-semibold text-slate-600 hover:text-slate-900">View timeline</a>
       </div>
@@ -98,7 +98,7 @@
       <div class="space-y-4">
         @forelse ($recentStays as $stay)
           <div class="rounded-2xl bg-slate-50 p-4">
-            <div class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p class="font-semibold text-slate-800">Stayed at {{ $stay['location_name'] }}</p>
                 <p class="mt-1 text-sm text-slate-500">
@@ -122,7 +122,7 @@
     <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2">
       <h3 class="text-lg font-bold text-slate-800">Stay Highlights</h3>
 
-      <div class="mt-4 grid gap-4 md:grid-cols-3">
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div class="rounded-2xl bg-slate-50 p-4">
           <p class="text-sm text-slate-500">Longest Stay</p>
           <p class="mt-2 text-lg font-bold text-slate-800">

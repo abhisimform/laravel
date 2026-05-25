@@ -21,7 +21,7 @@
     </div>
   </div>
 
-  <div class="mb-6 grid gap-4 md:grid-cols-4">
+  <div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
       <p class="text-sm text-slate-500">Tracked Days</p>
       <p class="mt-2 text-2xl font-bold text-slate-800">{{ $tileData['summary']['tracked_days'] }}</p>
@@ -43,8 +43,8 @@
     </div>
   </div>
 
-  <section class="overflow-x-auto rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-    <div class="min-w-[900px]">
+  <section class="overflow-x-auto rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div class="min-w-[760px] sm:min-w-[900px]">
       <div class="relative mb-3 ml-10 h-5">
         @foreach ($tileData['month_labels'] as $month)
           <span class="absolute text-xs font-medium text-slate-500"

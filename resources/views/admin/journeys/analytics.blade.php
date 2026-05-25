@@ -69,7 +69,7 @@
 
       <div class="mt-4 space-y-3">
         @forelse ($monthlyStats['monthly_trip_counts'] as $index => $month)
-          <div class="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+          <div class="flex flex-col gap-3 rounded-2xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p class="font-semibold text-slate-800">{{ $month['label'] }}</p>
               <p class="text-sm text-slate-500">{{ $month['value'] }} trips</p>
@@ -90,7 +90,7 @@
 
       <div class="mt-4 space-y-3">
         @forelse ($monthlyStats['yearly_trip_counts'] as $index => $year)
-          <div class="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+          <div class="flex flex-col gap-3 rounded-2xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p class="font-semibold text-slate-800">{{ $year['label'] }}</p>
               <p class="text-sm text-slate-500">{{ $year['value'] }} trips</p>

@@ -23,7 +23,7 @@
     </div>
   @endif
 
-  <form method="GET" action="{{ route('admin.journeys.index') }}" class="mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+  <form method="GET" action="{{ route('admin.journeys.index') }}" class="mb-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Search notes"
         class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-200">
@@ -82,7 +82,7 @@
         <option value="lowest_amount" @selected($filters['sort'] === 'lowest_amount')>Lowest amount first</option>
       </select>
 
-      <div class="flex gap-3">
+      <div class="flex flex-col gap-3 sm:flex-row">
         <button type="submit"
           class="rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">
           Apply Filters
@@ -96,12 +96,12 @@
     </div>
   </form>
 
-  <div class="relative space-y-6 before:absolute before:left-6 before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-slate-200">
+  <div class="relative space-y-6 before:absolute before:left-4 before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-slate-200 sm:before:left-6">
     @forelse ($journeys as $journey)
-      <div class="relative pl-16">
-        <div class="absolute left-[18px] top-8 h-4 w-4 rounded-full border-4 border-white bg-slate-900 shadow"></div>
+      <div class="relative pl-10 sm:pl-16">
+        <div class="absolute left-[10px] top-8 h-4 w-4 rounded-full border-4 border-white bg-slate-900 shadow sm:left-[18px]"></div>
 
-        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
               <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
