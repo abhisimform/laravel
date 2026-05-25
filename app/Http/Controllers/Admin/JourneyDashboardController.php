@@ -77,6 +77,27 @@ class JourneyDashboardController extends Controller
         ));
     }
 
+    public function whereWasI(Request $request)
+    {
+        [$journeys, $stays] = $this->getJourneyData();
+
+        $validated = $request->validate([
+            'date' => ['nullable', 'date'],
+        ]);
+
+        $whereWasI = $this->journeyService->resolveStayForDate(
+            $validated['date'] ?? null,
+            $journeys,
+            $stays
+        );
+
+        return view('admin.journeys.where-was-i', [
+            'selectedDate' => $whereWasI['selected_date'],
+            'latestKnownDate' => $whereWasI['latest_known_date'],
+            'stay' => $whereWasI['stay'],
+        ]);
+    }
+
     protected function getJourneyData(): array
     {
         $journeys = $this->journeyService->getOrderedJourneys();

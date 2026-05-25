@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Journey;
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 class JourneyService
@@ -333,6 +334,48 @@ class JourneyService
         ];
     }
 
+    public function resolveStayForDate(
+        CarbonInterface|string|null $selectedDate = null,
+        ?Collection $journeys = null,
+        ?Collection $stays = null
+    ): array {
+        $journeys = $journeys ?? $this->getOrderedJourneys();
+        $stays = $stays ?? $this->calculateStayTimeline($journeys);
+        $latestKnownDate = $stays->max('end_date');
+
+        $resolvedDate = match (true) {
+            $selectedDate instanceof CarbonInterface => Carbon::instance($selectedDate)->startOfDay(),
+            is_string($selectedDate) && $selectedDate !== '' => Carbon::parse($selectedDate)->startOfDay(),
+            $latestKnownDate instanceof CarbonInterface => $latestKnownDate->copy()->startOfDay(),
+            default => Carbon::today()->startOfDay(),
+        };
+
+        $stay = $this->findStayForDate($stays, $resolvedDate);
+
+        if (! $stay) {
+            return [
+                'selected_date' => $resolvedDate,
+                'latest_known_date' => $latestKnownDate?->copy(),
+                'stay' => null,
+            ];
+        }
+
+        $daysIntoStay = $stay['start_date']->diffInDays($resolvedDate) + 1;
+        $reason = $stay['previous_journey']['notes']
+            ?? $stay['next_journey']['notes']
+            ?? ($stay['location']->notes ?: null);
+
+        return [
+            'selected_date' => $resolvedDate,
+            'latest_known_date' => $latestKnownDate?->copy(),
+            'stay' => [
+                ...$stay,
+                'days_into_stay' => $daysIntoStay,
+                'reason' => $reason,
+            ],
+        ];
+    }
+
     protected function buildDailyOwnershipItem(Carbon $date, $location, Journey $previousJourney, ?Journey $nextJourney): array
     {
         return [
@@ -407,6 +450,7 @@ class JourneyService
             'to_location_name' => $journey->toLocation?->name,
             'amount' => $journey->amount !== null ? (float) $journey->amount : null,
             'transport_type' => $journey->transport_type,
+            'notes' => $journey->notes,
         ];
     }
 

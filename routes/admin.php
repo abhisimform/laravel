@@ -19,6 +19,9 @@ Route::get('journeys/analytics', [JourneyDashboardController::class, 'analytics'
 Route::get('journeys/tiles', [JourneyDashboardController::class, 'tiles'])
     ->name('journeys.tiles');
 
+Route::get('journeys/where-was-i', [JourneyDashboardController::class, 'whereWasI'])
+    ->name('journeys.where-was-i');
+
 Route::delete(
     'journeys/{journey}/attachments/{attachment}',
     [JourneyController::class, 'destroyAttachment']

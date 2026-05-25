@@ -18,4 +18,9 @@
     class="rounded-lg px-4 py-2 text-sm font-semibold {{ request()->routeIs('admin.journeys.tiles') ? 'bg-slate-900 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-100' }}">
     Tiles View
   </a>
+
+  <a href="{{ route('admin.journeys.where-was-i') }}"
+    class="rounded-lg px-4 py-2 text-sm font-semibold {{ request()->routeIs('admin.journeys.where-was-i') ? 'bg-slate-900 text-white' : 'border border-slate-300 text-slate-700 hover:bg-slate-100' }}">
+    Where Was I?
+  </a>
 </div>
