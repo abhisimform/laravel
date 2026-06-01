@@ -19,6 +19,7 @@ class JourneyController extends Controller
             'search' => trim((string) $request->query('search')),
             'location_id' => $request->query('location_id'),
             'transport_type' => $request->query('transport_type'),
+            'transport_class' => $request->query('transport_class'),
             'payment_mode' => $request->query('payment_mode'),
             'date_from' => $request->query('date_from'),
             'date_to' => $request->query('date_to'),
@@ -38,6 +39,7 @@ class JourneyController extends Controller
                 });
             })
             ->when($filters['transport_type'], fn($query, $transportType) => $query->where('transport_type', $transportType))
+            ->when($filters['transport_class'], fn($query, $transportClass) => $query->where('transport_class', $transportClass))
             ->when($filters['payment_mode'], fn($query, $paymentMode) => $query->where('payment_mode', $paymentMode))
             ->when($filters['date_from'], fn($query, $dateFrom) => $query->whereDate('travel_date', '>=', $dateFrom))
             ->when($filters['date_to'], fn($query, $dateTo) => $query->whereDate('travel_date', '<=', $dateTo))
@@ -50,9 +52,10 @@ class JourneyController extends Controller
 
         $locations = Location::orderBy('name')->get();
         $transportTypes = Journey::query()->whereNotNull('transport_type')->distinct()->orderBy('transport_type')->pluck('transport_type');
+        $transportClasses = Journey::query()->whereNotNull('transport_class')->distinct()->orderBy('transport_class')->pluck('transport_class');
         $paymentModes = Journey::query()->whereNotNull('payment_mode')->distinct()->orderBy('payment_mode')->pluck('payment_mode');
 
-        return view('admin.journeys.index', compact('journeys', 'filters', 'locations', 'transportTypes', 'paymentModes'));
+        return view('admin.journeys.index', compact('journeys', 'filters', 'locations', 'transportTypes', 'transportClasses', 'paymentModes'));
     }
 
     public function create()

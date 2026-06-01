@@ -58,6 +58,16 @@
         @endforeach
       </select>
 
+      <select name="transport_class"
+        class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-200">
+        <option value="">All transport classes</option>
+        @foreach ($transportClasses as $transportClass)
+          <option value="{{ $transportClass }}" @selected($filters['transport_class'] === $transportClass)>
+            {{ $transportClass }}
+          </option>
+        @endforeach
+      </select>
+
       <input type="date" name="date_from" value="{{ $filters['date_from'] }}"
         class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-200">
 
@@ -98,15 +108,25 @@
 
   <div class="relative space-y-6 before:absolute before:left-4 before:top-2 before:h-[calc(100%-1rem)] before:w-px before:bg-slate-200 sm:before:left-6">
     @forelse ($journeys as $journey)
+      @php
+        $isUpcoming = $journey->travel_date->copy()->startOfDay()->gt(now()->startOfDay());
+      @endphp
       <div class="relative pl-10 sm:pl-16">
-        <div class="absolute left-[10px] top-8 h-4 w-4 rounded-full border-4 border-white bg-slate-900 shadow sm:left-[18px]"></div>
+        <div class="absolute left-[10px] top-8 h-4 w-4 rounded-full border-4 border-white {{ $isUpcoming ? 'bg-amber-500' : 'bg-slate-900' }} shadow sm:left-[18px]"></div>
 
-        <article class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <article class="rounded-3xl border {{ $isUpcoming ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-white' }} p-4 shadow-sm sm:p-6">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
-                {{ $journey->travel_date->format('d M Y') }}
-              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+                  {{ $journey->travel_date->format('d M Y') }}
+                </p>
+                @if ($isUpcoming)
+                  <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-700">
+                    Upcoming
+                  </span>
+                @endif
+              </div>
 
               <h3 class="mt-2 text-2xl font-bold text-slate-800">
                 {{ $journey->fromLocation->name }} → {{ $journey->toLocation->name }}
@@ -118,6 +138,9 @@
                 </span>
                 <span class="rounded-full bg-blue-50 px-3 py-1 text-blue-700">
                   {{ $journey->transport_type ?: 'Transport not added' }}
+                </span>
+                <span class="rounded-full bg-violet-50 px-3 py-1 text-violet-700">
+                  {{ $journey->transport_class ?: 'Class not added' }}
                 </span>
                 <span class="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">
                   {{ $journey->payment_mode ?: 'Payment not added' }}

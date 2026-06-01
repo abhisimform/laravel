@@ -25,6 +25,7 @@ class JourneyStoreRequest extends FormRequest
             'from_location_id' => 'required|exists:locations,id|different:to_location_id',
             'to_location_id' => 'required|exists:locations,id',
             'transport_type' => 'nullable|string|max:100',
+            'transport_class' => 'nullable|string|max:100',
             'payment_mode' => 'nullable|string|max:100',
             'amount' => 'nullable|numeric|min:0|max:99999999.99',
             'notes' => 'nullable|string',
@@ -60,6 +61,7 @@ class JourneyStoreRequest extends FormRequest
     {
         $this->merge([
             'transport_type' => $this->emptyStringToNull($this->sanitizeString($this->input('transport_type'))),
+            'transport_class' => $this->emptyStringToNull($this->sanitizeString($this->input('transport_class'))),
             'payment_mode' => $this->emptyStringToNull($this->sanitizeString($this->input('payment_mode'))),
             'notes' => $this->emptyStringToNull($this->sanitizeString($this->input('notes'))),
             'amount' => $this->emptyStringToNull($this->input('amount')),

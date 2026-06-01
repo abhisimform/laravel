@@ -129,10 +129,21 @@
             </div>
 
             <div class="rounded-3xl border border-slate-200 p-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Next Journey</p>
+              @php
+                $nextJourneyIsUpcoming = $stay['next_journey']
+                    && $stay['next_journey']['travel_date']->copy()->startOfDay()->gt(now()->startOfDay());
+              @endphp
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+                {{ $nextJourneyIsUpcoming ? 'Upcoming Journey' : 'Next Journey' }}
+              </p>
               @if ($stay['next_journey'])
                 <p class="mt-3 text-lg font-semibold text-slate-800">{{ $stay['next_journey']['route_label'] }}</p>
                 <p class="mt-2 text-sm text-slate-500">{{ $stay['next_journey']['travel_date']->format('d M Y') }}</p>
+                @if ($nextJourneyIsUpcoming)
+                  <span class="mt-3 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-700">
+                    Planned
+                  </span>
+                @endif
               @else
                 <p class="mt-3 text-sm text-slate-500">No next journey recorded yet.</p>
               @endif

@@ -62,7 +62,33 @@
     </div>
   </div>
 
-  <div class="mt-8 grid gap-6 xl:grid-cols-2">
+  <div class="mt-8 grid gap-6 xl:grid-cols-3">
+    <section class="rounded-3xl border border-amber-200 bg-amber-50/40 p-6 shadow-sm">
+      <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h3 class="text-lg font-bold text-slate-800">Upcoming Journeys</h3>
+        <a href="{{ route('admin.journeys.index', ['date_from' => now()->addDay()->format('Y-m-d'), 'sort' => 'oldest']) }}" class="text-sm font-semibold text-amber-700 hover:text-amber-900">View all</a>
+      </div>
+
+      <div class="space-y-4">
+        @forelse ($upcomingJourneys as $journey)
+          <div class="rounded-2xl bg-white p-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p class="font-semibold text-slate-800">{{ $journey->route_label }}</p>
+                <p class="mt-1 text-sm text-slate-500">{{ $journey->travel_date->format('d M Y') }}</p>
+              </div>
+
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-700">
+                Planned
+              </span>
+            </div>
+          </div>
+        @empty
+          <p class="rounded-2xl bg-white p-4 text-sm text-slate-500">No upcoming journeys planned.</p>
+        @endforelse
+      </div>
+    </section>
+
     <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h3 class="text-lg font-bold text-slate-800">Recent Journeys</h3>

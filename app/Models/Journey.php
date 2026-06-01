@@ -16,6 +16,7 @@ class Journey extends Model
         'from_location_id',
         'to_location_id',
         'transport_type',
+        'transport_class',
         'payment_mode',
         'amount',
         'distance_km',

@@ -77,6 +77,14 @@
   </div>
 
   <div>
+    <label class="mb-2 block text-sm font-medium text-slate-700">Transport Class</label>
+    <input type="text" name="transport_class" value="{{ old('transport_class', $journey->transport_class) }}"
+      placeholder="Sleeper, CC, 2S, Volvo, Business"
+      class="w-full rounded-lg border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-slate-200">
+    <p class="mt-2 text-sm text-slate-500">Use this for the subtype within the selected transport, like bus sleeper or train CC.</p>
+  </div>
+
+  <div>
     <label class="mb-2 block text-sm font-medium text-slate-700">Payment Mode</label>
     <input type="text" name="payment_mode" value="{{ old('payment_mode', $journey->payment_mode) }}"
       placeholder="Cash, UPI, Card"

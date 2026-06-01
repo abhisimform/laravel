@@ -46,6 +46,40 @@ class JourneyService
         );
     }
 
+    public function getUpcomingJourneys(?Collection $journeys = null, ?int $limit = null): Collection
+    {
+        $journeys = $journeys ?? $this->getOrderedJourneys();
+        $today = Carbon::today()->startOfDay();
+
+        $upcomingJourneys = $journeys
+            ->filter(fn(Journey $journey) => $journey->travel_date->copy()->startOfDay()->gt($today))
+            ->sortBy([
+                ['travel_date', 'asc'],
+                ['departure_time', 'asc'],
+                ['id', 'asc'],
+            ])
+            ->values();
+
+        return $limit ? $upcomingJourneys->take($limit)->values() : $upcomingJourneys;
+    }
+
+    public function getRecentJourneys(?Collection $journeys = null, ?int $limit = null): Collection
+    {
+        $journeys = $journeys ?? $this->getOrderedJourneys();
+        $today = Carbon::today()->startOfDay();
+
+        $recentJourneys = $journeys
+            ->filter(fn(Journey $journey) => $journey->travel_date->copy()->startOfDay()->lte($today))
+            ->sortByDesc(fn(Journey $journey) => [
+                $journey->travel_date->format('Y-m-d'),
+                $journey->departure_time ?? '23:59:59',
+                $journey->id,
+            ])
+            ->values();
+
+        return $limit ? $recentJourneys->take($limit)->values() : $recentJourneys;
+    }
+
     public function calculateDailyLocationOwnership(?Collection $journeys = null): Collection
     {
         $journeys = ($journeys ?? $this->getOrderedJourneys())->values();
@@ -54,14 +88,19 @@ class JourneyService
             return collect();
         }
 
+        $today = Carbon::today()->startOfDay();
         $dailyOwnership = collect();
 
-        $journeys->each(function (Journey $journey, int $index) use ($journeys, $dailyOwnership) {
+        $journeys->each(function (Journey $journey, int $index) use ($journeys, $dailyOwnership, $today) {
             $nextJourney = $journeys->get($index + 1);
             $journeyDate = $journey->travel_date->copy()->startOfDay();
             $movementDayLocation = $journey->is_destination_day
                 ? $journey->toLocation
                 : $journey->fromLocation;
+
+            if ($journeyDate->gt($today)) {
+                return;
+            }
 
             if ($movementDayLocation) {
                 $dailyOwnership->put(
@@ -74,6 +113,10 @@ class JourneyService
             $betweenEnd = $nextJourney
                 ? $nextJourney->travel_date->copy()->subDay()->startOfDay()
                 : Carbon::today()->startOfDay();
+
+            if ($betweenEnd->gt($today)) {
+                $betweenEnd = $today->copy();
+            }
 
             if ($betweenStart->gt($betweenEnd) || ! $journey->toLocation) {
                 return;
@@ -262,17 +305,24 @@ class JourneyService
         return $this->calculateDashboardMetrics($journeys, $stays);
     }
 
-    public function getAvailableStayYears(?Collection $stays = null): Collection
+    public function getAvailableStayYears(?Collection $stays = null, ?Collection $journeys = null): Collection
     {
         $stays = $stays ?? $this->calculateStayTimeline();
+        $journeys = $journeys ?? $this->getOrderedJourneys();
 
-        $years = $stays
+        $stayYears = $stays
             ->flatMap(function (array $stay) {
                 return range(
                     (int) $stay['start_date']->format('Y'),
                     (int) $stay['end_date']->format('Y')
                 );
-            })
+            });
+
+        $journeyYears = $journeys
+            ->map(fn(Journey $journey) => (int) $journey->travel_date->format('Y'));
+
+        $years = $stayYears
+            ->merge($journeyYears)
             ->unique()
             ->sortDesc()
             ->values();
@@ -282,12 +332,16 @@ class JourneyService
             : collect([(int) Carbon::today()->format('Y')]);
     }
 
-    public function calculateStayTiles(?Collection $stays = null, ?int $year = null): array
+    public function calculateStayTiles(?Collection $stays = null, ?int $year = null, ?Collection $journeys = null): array
     {
         $stays = $stays ?? $this->calculateStayTimeline();
+        $journeys = $journeys ?? $this->getOrderedJourneys();
         $year = $year ?: (int) Carbon::today()->format('Y');
         $yearStart = Carbon::create($year, 1, 1)->startOfDay();
         $yearEnd = Carbon::create($year, 12, 31)->startOfDay();
+        $plannedJourneysByDate = $this->getUpcomingJourneys($journeys)
+            ->filter(fn(Journey $journey) => (int) $journey->travel_date->format('Y') === $year)
+            ->groupBy(fn(Journey $journey) => $journey->travel_date->format('Y-m-d'));
 
         $tiles = collect();
         $cursor = $yearStart->copy()->startOfWeek(Carbon::MONDAY);
@@ -296,6 +350,10 @@ class JourneyService
         while ($cursor->lte($calendarEnd)) {
             $stay = $this->findStayForDate($stays, $cursor);
             $isCurrentYear = $cursor->year === $year;
+            $plannedJourneys = $plannedJourneysByDate
+                ->get($cursor->format('Y-m-d'), collect())
+                ->map(fn(Journey $journey) => $this->formatJourneyReference($journey))
+                ->values();
 
             $tiles->push([
                 'date' => $cursor->copy(),
@@ -306,13 +364,19 @@ class JourneyService
                 'weekday_index' => $cursor->dayOfWeekIso - 1,
                 'is_current_year' => $isCurrentYear,
                 'has_stay' => $stay !== null,
+                'has_planned_journey' => $plannedJourneys->isNotEmpty(),
+                'planned_journeys' => $plannedJourneys,
+                'planned_journey_count' => $plannedJourneys->count(),
+                'planned_journey_label' => $plannedJourneys
+                    ->pluck('route_label')
+                    ->join(', '),
                 'location_id' => $stay['location_id'] ?? null,
                 'location_name' => $stay['location_name'] ?? null,
                 'category' => $stay['category'] ?? null,
                 'is_home' => $stay['is_home'] ?? false,
                 'color_hex' => $stay
                     ? $this->locationColorHex($stay)
-                    : '#f1f5f9',
+                    : ($plannedJourneys->isNotEmpty() ? '#fffbeb' : '#f1f5f9'),
                 'tooltip' => $this->buildTileTooltip($cursor, $stay, $isCurrentYear),
             ]);
 
@@ -330,6 +394,7 @@ class JourneyService
                 'home_days' => $tiles->where('is_current_year', true)->where('has_stay', true)->where('is_home', true)->count(),
                 'outside_days' => $tiles->where('is_current_year', true)->where('has_stay', true)->where('is_home', false)->count(),
                 'locations_count' => $tiles->where('is_current_year', true)->where('has_stay', true)->pluck('location_id')->filter()->unique()->count(),
+                'upcoming_journeys' => $plannedJourneysByDate->flatten(1)->count(),
             ],
         ];
     }
@@ -346,7 +411,6 @@ class JourneyService
         $resolvedDate = match (true) {
             $selectedDate instanceof CarbonInterface => Carbon::instance($selectedDate)->startOfDay(),
             is_string($selectedDate) && $selectedDate !== '' => Carbon::parse($selectedDate)->startOfDay(),
-            $latestKnownDate instanceof CarbonInterface => $latestKnownDate->copy()->startOfDay(),
             default => Carbon::today()->startOfDay(),
         };
 
@@ -388,7 +452,8 @@ class JourneyService
             'is_home' => $location->is_home,
             'previous_journey' => $this->formatJourneyReference($previousJourney),
             'next_journey' => $nextJourney ? $this->formatJourneyReference($nextJourney) : null,
-            'is_ongoing' => $nextJourney === null,
+            'is_ongoing' => $nextJourney === null
+                || $nextJourney->travel_date->copy()->startOfDay()->gt(Carbon::today()->startOfDay()),
         ];
     }
 
@@ -450,6 +515,7 @@ class JourneyService
             'to_location_name' => $journey->toLocation?->name,
             'amount' => $journey->amount !== null ? (float) $journey->amount : null,
             'transport_type' => $journey->transport_type,
+            'transport_class' => $journey->transport_class,
             'notes' => $journey->notes,
         ];
     }

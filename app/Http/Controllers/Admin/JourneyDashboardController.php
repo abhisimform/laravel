@@ -18,14 +18,16 @@ class JourneyDashboardController extends Controller
 
         $dashboardStats = $this->journeyService->getDashboardStats($journeys, $stays);
         $expenseStats = $this->journeyService->calculateExpenseStatistics($journeys);
-        $recentJourneys = $journeys->reverse()->take(5)->values();
+        $recentJourneys = $this->journeyService->getRecentJourneys($journeys, 5);
         $recentStays = $stays->reverse()->take(5)->values();
+        $upcomingJourneys = $this->journeyService->getUpcomingJourneys($journeys, 5);
 
         return view('admin.journeys.dashboard', compact(
             'dashboardStats',
             'expenseStats',
             'recentJourneys',
-            'recentStays'
+            'recentStays',
+            'upcomingJourneys'
         ));
     }
 
@@ -61,14 +63,18 @@ class JourneyDashboardController extends Controller
     {
         [$journeys, $stays] = $this->getJourneyData();
 
-        $availableYears = $this->journeyService->getAvailableStayYears($stays);
-        $selectedYear = (int) $request->query('year', $availableYears->first());
+        $availableYears = $this->journeyService->getAvailableStayYears($stays, $journeys);
+        $currentYear = (int) now()->format('Y');
+        $defaultYear = $availableYears->contains($currentYear)
+            ? $currentYear
+            : $availableYears->first();
+        $selectedYear = (int) $request->query('year', $defaultYear);
 
         if (! $availableYears->contains($selectedYear)) {
             $selectedYear = (int) $availableYears->first();
         }
 
-        $tileData = $this->journeyService->calculateStayTiles($stays, $selectedYear);
+        $tileData = $this->journeyService->calculateStayTiles($stays, $selectedYear, $journeys);
 
         return view('admin.journeys.tiles', compact(
             'availableYears',
