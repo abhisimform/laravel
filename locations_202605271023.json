@@ -1,0 +1,102 @@
+{
+  "select * from locations": [
+    {
+      "id": 1,
+      "name": "Home",
+      "slug": "home",
+      "city": "Rajkot30a14e",
+      "state": "Gujrat",
+      "category": "family_home",
+      "is_home": 1,
+      "tile_color": "#047857",
+      "notes": "Shyamal Upvan B1-1004",
+      "created_at": "2026-05-22 10:44:04",
+      "updated_at": "2026-05-22 16:51:52",
+      "deleted_at": null
+    },
+    {
+      "id": 2,
+      "name": "SGVP",
+      "slug": "sgvp",
+      "city": "Ahmedabad",
+      "state": "Gujrat",
+      "category": "gurukul",
+      "is_home": 0,
+      "tile_color": "#f59e0b",
+      "notes": "Dome 701",
+      "created_at": "2026-05-22 10:44:36",
+      "updated_at": "2026-05-22 16:58:40",
+      "deleted_at": null
+    },
+    {
+      "id": 3,
+      "name": "Hostel",
+      "slug": "hostel",
+      "city": "Gandhinagar",
+      "state": "Gujrat",
+      "category": "student_housing",
+      "is_home": 0,
+      "tile_color": "#de71c4",
+      "notes": "HoR Men M-309",
+      "created_at": "2026-05-22 10:45:00",
+      "updated_at": "2026-05-22 16:59:47",
+      "deleted_at": null
+    },
+    {
+      "id": 4,
+      "name": "Flat",
+      "slug": "flat",
+      "city": "Gandhinagar",
+      "state": "Gujrat",
+      "category": "rental_home",
+      "is_home": 0,
+      "tile_color": "#8b5cf6",
+      "notes": "Swagat Afford D-503",
+      "created_at": "2026-05-22 10:45:58",
+      "updated_at": "2026-05-22 16:52:27",
+      "deleted_at": null
+    },
+    {
+      "id": 5,
+      "name": "PG",
+      "slug": "pg",
+      "city": "Ahmedabad",
+      "state": "Gujrat",
+      "category": "paying_guest",
+      "is_home": 0,
+      "tile_color": "#f43f5e",
+      "notes": "LN",
+      "created_at": "2026-05-22 10:47:28",
+      "updated_at": "2026-05-22 16:52:07",
+      "deleted_at": null
+    },
+    {
+      "id": 6,
+      "name": "Meet Home",
+      "slug": "meet-home",
+      "city": "Bangalore",
+      "state": "Karnataka",
+      "category": "family_home",
+      "is_home": 0,
+      "tile_color": "#b9510f",
+      "notes": null,
+      "created_at": "2026-05-22 10:51:25",
+      "updated_at": "2026-05-27 10:23:09",
+      "deleted_at": null
+    },
+    {
+      "id": 7,
+      "name": "Surat",
+      "slug": "surat",
+      "city": "Surat",
+      "state": "Gujrat",
+      "category": "family_home",
+      "is_home": 0,
+      "tile_color": "#4a08e2",
+      "notes": null,
+      "created_at": "2026-05-22 10:51:54",
+      "updated_at": "2026-05-22 17:00:56",
+      "deleted_at": null
+    }
+  ]
+}
