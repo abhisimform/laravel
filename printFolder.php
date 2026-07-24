@@ -7,7 +7,7 @@
  * Ignores vendor, node_modules, storage, etc.
  */
 
-$projectPath = __DIR__; // <<< CHANGE PROJECT PATH HERE
+$projectPath = "/home/abhi.andani@simform.dom/Desktop/imagehub"; // <<< CHANGE PROJECT PATH HERE
 
 $ignoredFolders = [
   'vendor',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Events\PostCreated;
 use App\Models\Post;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Post\PostStoreRequest;
@@ -48,7 +49,9 @@ class PostController extends Controller
     public function update(PostUpdateRequest $request, Post $post)
     {
         $this->postService->update($post, $request->validated());
-
+        
+        broadcast(new PostCreated($post));
+        
         return redirect()->route('admin.posts.index');
     }
 

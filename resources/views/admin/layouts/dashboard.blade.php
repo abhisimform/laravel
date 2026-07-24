@@ -1,5 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('content')
-  <h1>{{ $greeting }}</h1>
+  {{-- @role('admin') --}}
+    <h1>{{ $greeting }}</h1>
+  {{-- @endrole --}}
 @endsection

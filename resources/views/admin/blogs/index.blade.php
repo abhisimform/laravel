@@ -116,6 +116,8 @@
 
     </div>
 
+    
+
     @include('partials.pagination', ['paginator' => $blogs])
   @else
     <div class="rounded-xl bg-white p-6 text-center text-gray-500 shadow">

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class TestController extends Controller
@@ -32,5 +33,21 @@ class TestController extends Controller
         // $posts = Post::all();
 
         return response("Controller Response");
+    }
+
+    public function form()
+    {
+        return view('forms.test');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|min:5'
+        ]);
+
+        Post::create([
+            'title' => $request->title
+        ]);
     }
 }
